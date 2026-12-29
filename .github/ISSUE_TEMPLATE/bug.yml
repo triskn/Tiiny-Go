@@ -1,0 +1,47 @@
+name: Report a problem
+description: Describe a reproducible issue in Live or the guide.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use made-up examples. Keep security issues private through Security → Advisories or your preview host.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did it happen?
+      options:
+        - Mac host
+        - My phone on the same Wi-Fi
+        - Guest session
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Live version, OS and browser
+      placeholder: Live 0.1.7, macOS 15, Safari on iOS 18
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, and what did you expect?
+      description: For voice, say when it failed (before recording, during recording or after Done). If you have access to the Mac, include the Voice Input status.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Include only the non-sensitive part of any message.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed QR codes, URLs, addresses, credentials, logs, files, recordings and private conversations.
+          required: true
