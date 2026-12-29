@@ -1,0 +1,213 @@
+/* Scope every type rule to a reply, independently of composer and sheet typography. */
+.rich {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: inherit;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+  text-align: start;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.rich :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre, blockquote, hr) { margin: 0; }
+.rich :is(p, li) { line-height: inherit; white-space: pre-wrap; }
+.rich > :not(:first-child), .rich blockquote > :not(:first-child) { margin-block-start: .82em; }
+.rich :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1.03em;
+  font-weight: 680;
+  letter-spacing: -.018em;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.rich h1 { font-size: 1.32em; }
+.rich h2 { font-size: 1.19em; }
+.rich h3 { font-size: 1.1em; }
+.rich > * + :is(h1, h2, h3, h4, h5, h6) { margin-block-start: 1.24em; }
+.rich > :is(h1, h2, h3, h4, h5, h6) + * { margin-block-start: .45em; }
+.rich strong { font-weight: 670; }
+.rich a { color: var(--brand); text-underline-offset: .18em; text-decoration-thickness: .08em; }
+.rich .stream-link { color: var(--brand); }
+/* The loading label occupies the first line until a block is ready. */
+.turn.awaiting .answer > div { display: grid; grid-template-columns: minmax(0,1fr); }
+.turn.awaiting :is(.rich, .turn-note) { grid-area: 2 / 1; align-self: center; }
+.turn.awaiting .rich { min-height: 1.74em; }
+.activity-pixels { display: inline-flex; gap: 3px; align-items: center; vertical-align: middle; }
+.who .activity-pixels { margin-inline-start: 9px; }
+.activity-pixels i { width: 4px; height: 4px; background: var(--blue); }
+.activity-pixels i:nth-child(2) { background: #04a9da; }
+.activity-pixels i:nth-child(3) { background: #9057f2; }
+html[data-theme=dark] .activity-pixels i:nth-child(2) { background: #55d9ff; }
+html[data-theme=dark] .activity-pixels i:nth-child(3) { background: #bb97ff; }
+/* Let the browser follow the last glyph without adding a wrap opportunity
+   or making the code header and table grow when the cursor appears. */
+.rich.typing { position: relative; white-space: normal; }
+.rich.typing [data-stream-tip]::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: .34em;
+  height: .34em;
+  margin-inline-start: .29em;
+  margin-block-start: .57em;
+  margin-block-start: calc(.5lh - .17em);
+  background: var(--blue, var(--brand));
+}
+.rich .code-head > span { position: relative; padding-inline-end: 1em; }
+.rich .table-wrap { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .activity-pixels i { animation: pixel-step .94s ease-in-out infinite; }
+  .activity-pixels i:nth-child(2) { animation-delay: .12s; }
+  .activity-pixels i:nth-child(3) { animation-delay: .24s; }
+  .rich.typing [data-stream-tip]::after { animation: pixel-caret 1s ease-in-out infinite; }
+  #task-list .just-completed { position: relative; }
+  #task-list .just-completed::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid var(--ok);
+    pointer-events: none;
+    animation: task-edge .76s ease-out both;
+  }
+  #task-list .just-completed .status path {
+    stroke-dasharray: 24;
+    animation: task-check .32s ease-out both;
+  }
+}
+@keyframes pixel-step {
+  0%, 70%, 100% { opacity: .55; transform: translateY(0); }
+  32% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes pixel-caret { 50% { opacity: .48; } }
+@keyframes task-edge {
+  0%, 100% { opacity: 0; }
+  22% { opacity: .85; }
+}
+@keyframes task-check {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.rich hr { border: 0; height: 1px; background: var(--line); }
+.rich :is(ul, ol) { padding-inline-start: 1.4em; }
+.rich li { padding-inline-start: .18em; }
+.rich li + li, .rich li > :is(ol, ul) { margin-block-start: .22em; }
+.rich li::marker { color: var(--brand); font-weight: 600; }
+.rich blockquote {
+  border-inline-start: 3px solid var(--brand);
+  border-radius: 0 .62em .62em 0;
+  padding: .48em .85em;
+  color: var(--muted);
+  background: var(--soft);
+}
+.rich code {
+  font: .88em/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--ink);
+  background: var(--soft);
+  border-radius: .34em;
+  padding: .14em .34em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.rich .code-box {
+  overflow: hidden;
+  max-width: 100%;
+  background: #1b1c1f;
+  border: 1px solid #363639;
+  border-radius: 14px;
+  color: #ececef;
+  color-scheme: dark;
+}
+.rich .code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 14px 5px;
+  gap: 8px;
+  background: #25262a;
+  font-size: .8em;
+  font-weight: 560;
+  color: #c8c8cb;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rich .code-head > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rich .code-head button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  white-space: nowrap;
+  gap: 8px;
+  padding-inline: 10px;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  color: #f2f2f3;
+  font: inherit;
+  cursor: pointer;
+}
+.rich .code-head button::before {
+  content: '';
+  width: 9px;
+  height: 11px;
+  box-sizing: border-box;
+  border: 1.35px solid currentColor;
+  border-radius: 2px;
+  box-shadow: -3px 3px 0 -1px #25262a, -3px 3px 0 0 currentColor;
+  transform: translate(1px, -1px);
+}
+.rich .code-head button:is(:hover, :active) { color: #adcfff; }
+.rich .code-box :focus-visible, .rich .table-wrap:focus-visible { outline: 2px solid #0088ff; outline-offset: -3px; }
+.rich pre {
+  padding: 14px 15px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  white-space: pre;
+  tab-size: 2;
+  color: inherit;
+  background: none;
+  font: inherit;
+}
+.rich pre > code {
+  display: block;
+  min-width: max-content;
+  color: inherit;
+  padding: 0;
+  background: none;
+  white-space: pre;
+  font-size: .835em;
+  overflow-wrap: normal;
+}
+.rich .syntax-comment { color: #a2b0ce; }
+.rich .syntax-keyword { color: #c4a5ff; }
+.rich .syntax-string { color: #9ae3c7; }
+.rich .syntax-fn { color: #91c9ff; }
+.rich .syntax-value { color: #ffc383; }
+.rich .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.rich table { border-spacing: 0; font-size: .91em; line-height: 1.52; width: 100%; text-align: start; }
+.rich :is(th, td) {
+  min-width: 5.2em;
+  padding: .68em .85em;
+  vertical-align: top;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+.rich th { background: var(--soft); font-weight: 620; }
+.rich td { border-top: 1px solid var(--line); }
+.rich :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--line); }
+.rich :is(th, td).center { text-align: center; }
+.rich :is(th, td).right { text-align: end; }
+html[data-theme="dark"] .rich .code-box { border-color: #343437; background: #101012; }
+html[data-theme="dark"] .rich a { color: #70bdff; }
+html[data-theme="dark"] .rich li::marker { color: #70bdff; }

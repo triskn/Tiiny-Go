@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Tiiny Go">
+<defs>
+  <path id="tile" d="M512 92H629C744 92 813 103 869 159S936 284 936 399V625C936 740 925 809 869 865S744 932 629 932H395C280 932 211 921 155 865S88 740 88 625V399C88 284 99 215 155 159S280 92 395 92Z"/>
+  <linearGradient id="sides" x2="0.14" y2="1">
+    <stop stop-color="#fff"/><stop offset=".38" stop-color="#ebedf4"/><stop offset=".69" stop-color="#fbfbff"/><stop offset="1" stop-color="#acb9d0"/>
+  </linearGradient>
+  <linearGradient id="face" x1=".26" y1="0" x2=".68" y2="1">
+    <stop stop-color="#fff"/><stop offset=".44" stop-color="#fafbff"/><stop offset=".78" stop-color="#f2f6ff"/><stop offset="1" stop-color="#e5ebfa"/>
+  </linearGradient>
+  <linearGradient id="trim" x1="0" y1="0" x2=".58" y2="1">
+    <stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".88"/><stop offset=".82" stop-color="#bccbe5" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity=".52"/>
+  </linearGradient>
+  <linearGradient id="graphite" x1=".2" y1="0" x2=".55" y2="1">
+    <stop stop-color="#383940"/><stop offset=".3" stop-color="#191a21"/><stop offset=".74" stop-color="#101117"/><stop offset="1" stop-color="#232533"/>
+  </linearGradient>
+  <linearGradient id="azure" x1=".09" y1=".2" x2=".65" y2="1">
+    <stop stop-color="#00c6ff"/><stop offset=".45" stop-color="#0086ff"/><stop offset="1" stop-color="#4a57ff"/>
+  </linearGradient>
+  <radialGradient id="luster">
+    <stop stop-color="#8bcdff" stop-opacity=".5"/><stop offset=".62" stop-color="#99b6ff" stop-opacity=".16"/><stop offset="1" stop-color="#a1a8ff" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="drop" x="-35%" y="-50%" width="170%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="20"/>
+  </filter>
+  <filter id="close" x="-35%" y="-35%" width="170%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/></filter>
+  <clipPath id="clip"><use href="#tile"/></clipPath>
+  <path id="tee" d="M210 247H398V338H501V247H688V339H501V741H398V339H210Z"/>
+  <path id="go" d="M638 432H700V494H762V556H824V618H762V680H700V742H638V680H700V618H547V556H700V494H638Z"/>
+</defs>
+<use href="#tile" y="23" fill="#1b253c" opacity=".21" filter="url(#drop)"/>
+<use href="#tile" y="9" fill="#29375f" opacity=".20" filter="url(#close)"/>
+<use href="#tile" fill="url(#sides)" stroke="#515976" stroke-opacity=".12" stroke-width="2"/>
+<g clip-path="url(#clip)">
+  <use href="#tile" transform="translate(8 2) scale(.984)" fill="url(#face)" stroke-width="9" stroke="url(#trim)"/>
+  <ellipse cx="730" cy="662" rx="335" ry="323" fill="url(#luster)"/>
+  <use href="#tee" y="26" filter="url(#drop)" fill="#26324c" opacity=".22"/>
+  <use href="#tee" y="9" filter="url(#close)" fill="#121627" opacity=".19"/>
+  <use href="#tee" y="6" fill="#050609"/>
+  <use href="#tee" fill="url(#graphite)"/>
+  <use href="#go" y="23" fill="#216eff" opacity=".32" filter="url(#drop)"/>
+  <use href="#go" y="10" fill="#094cfb" opacity=".24" filter="url(#close)"/>
+  <use href="#go" y="5" fill="#1553cf"/>
+  <use href="#go" fill="url(#azure)"/>
+  <path d="M210 249H396M503 249H688M400 340H499" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>
+  <path d="M638 434H698M700 496H760M547 558H700M762 558H822M638 682H698" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+  <use href="#tile" transform="translate(12 6) scale(.976)" fill="none" stroke="#fff" opacity=".56" stroke-width="2.2"/>
+</g>
+</svg>
