@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#fdfdfd">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tiiny Go">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <title>Tiiny Go</title>
+  <script src="/strings.js"></script>
+  <link rel="icon" href="/mark.svg">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/format.css">
+  <link rel="stylesheet" href="/notifications.css">
+  <link rel="stylesheet" href="/search.css">
+  <link rel="stylesheet" href="/imports.css">
+  <link rel="stylesheet" href="/instant.css">
+  <link rel="stylesheet" href="/models.css">
+  <script defer src="/format.js"></script>
+  <script defer src="/voice.js"></script>
+  <script defer src="/dictation.js"></script>
+  <script defer src="/notifications.js"></script>
+  <script defer src="/search.js"></script>
+  <script defer src="/imports.js"></script>
+  <script defer src="/instant.js"></script>
+  <script defer src="/models.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="type-source" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="go-blue" x2="95%" y2="80%">
+        <stop stop-color="#00aeff"/><stop offset=".52" stop-color="#0784ff"/><stop offset="1" stop-color="#4d60ff"/>
+      </linearGradient>
+      <!-- TiinyOS chat wordmark, with Go drawn on the same 37 × 33 unit grid. -->
+      <g id="logotype" fill="currentColor">
+        <path d="M104.143 33.2239H67.294V0.603882H4.57764e-05V33.4656H67.1732V178.081H104.263V33.4656H171.316V0.603882H104.143V33.2239Z"/>
+        <path d="M234.985 0H198.016V32.7409H234.985V0Z"/>
+        <path d="M234.985 60.4073H198.016V176.511H234.985V60.4073Z"/>
+        <path d="M309.045 0H272.075V32.7409H309.045V0Z"/>
+        <path d="M309.045 60.4073H272.075V176.511H309.045V60.4073Z"/>
+        <path d="M419.349 98.4642H456.318V176.511H493.288V65.7234H419.349V98.4642Z"/>
+        <path d="M419.349 32.9827H344.081V65.7235V176.511H381.051V65.7235H419.349V32.9827Z"/>
+        <path d="M602.021 207.923H530.378V240.663H602.021V207.923Z"/>
+        <path d="M563.602 176.632H602.021V143.77H565.777V32.8617H528.807V143.77V176.632H562.515H563.602Z"/>
+        <path d="M675.477 32.8617H638.387V176.632H602.142V207.923H639.111V176.873H675.477V32.8617Z"/>
+        <g fill="url(#go-blue)" fill-rule="evenodd">
+          <path d="M776 0h130v33H786v111h83v-35h-48V76h85v101H776v-26h-27V26h27Z"/>
+          <path d="M964 33h94v26h27v92h-27v26h-94v-26h-27V59h27Zm10 33v78h74V66Z"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+  <div id="entry">
+    <div class="entry-top brand"><svg class="wordmark" viewBox="0 0 1086 241" aria-label="Tiiny Go" role="img"><use href="#logotype"/></svg></div>
+    <div id="boot" role="status"><span class="spinner"></span><span id="boot-text"></span><button id="boot-retry" class="soft-btn" data-t="retry" hidden></button></div>
+    <section id="guest-closed" class="access" role="status" hidden>
+      <div class="access-emblem"><img src="/mark.svg" width="66" height="66" alt=""></div>
+      <h1 data-t="guestEnded"></h1>
+      <p id="guest-closed-note" data-t="guestAgain"></p>
+      <button id="guest-retry" class="secondary" data-t="guestRetry" hidden></button>
+    </section>
+    <section id="locked" class="access" aria-labelledby="owner-title" hidden>
+      <div class="access-device" aria-hidden="true"><canvas class="pair-wave"></canvas><span class="pocket-art"></span></div>
+      <h1 id="owner-title" data-t="unlock"></h1>
+      <p id="owner-hint" data-t="unlockHint"></p>
+      <form id="owner-form" autocomplete="off">
+        <label for="owner-code" data-t="ownerLabel"></label>
+        <input type="password" id="owner-code" aria-describedby="owner-hint owner-message" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="2048" required data-placeholder="ownerHint">
+        <p class="warning" id="owner-message" role="alert" hidden></p>
+        <button class="primary" id="owner-submit" type="submit" data-icon="shield" data-t="unlockButton"></button>
+      </form>
+      <a class="access-link" href="/" data-t="pairHere"></a>
+    </section>
+    <section id="unpaired" class="access" aria-labelledby="phone-title" hidden>
+      <div class="access-device" aria-hidden="true"><canvas class="pair-wave"></canvas><span class="pocket-art"></span></div>
+      <h1 id="phone-title" data-t="connect"></h1>
+      <p id="pair-hint" data-t="connectText"></p>
+      <form id="pair-form" autocomplete="off">
+        <label for="pair-code" data-t="pasteCode"></label>
+        <input type="password" id="pair-code" aria-describedby="pair-hint pair-message" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="2048" required data-placeholder="codeHint">
+        <p class="warning" id="pair-message" role="alert" hidden></p>
+        <button class="primary" id="pair-submit" type="submit" data-icon="device" data-t="link"></button>
+      </form>
+      <a class="access-link" href="/manage" data-t="openManager"></a>
+    </section>
+    <noscript>Enable JavaScript to open Tiiny Go.</noscript>
+  </div>
+  <div id="workspace" hidden>
+    <button class="scrim" id="shade" tabindex="-1" data-label="close"></button>
+    <aside id="side">
+      <div class="side-head"><div class="brand"><svg class="wordmark" viewBox="0 0 1086 241" aria-label="Tiiny Go" role="img"><use href="#logotype"/></svg></div><button class="icon-btn" id="fold" data-icon="side" data-label="hideMenu"></button></div>
+      <nav>
+        <button class="nav new mode-nav" data-icon="write" data-action="new" data-label="new" aria-describedby="nav-chat-hint"><span class="stack"><strong data-t="new"></strong><small id="nav-chat-hint" data-t="navChat"></small></span><kbd>⇧ ⌘ O</kbd></button>
+        <button class="nav mode-nav" id="tasks-nav" data-icon="list" data-label="tasks" aria-describedby="nav-tasks-hint task-badge"><span class="stack"><strong data-t="tasks"></strong><small id="nav-tasks-hint" data-t="navTasks"></small></span><span class="badge" id="task-badge" hidden></span></button>
+        <button class="nav" id="search-open" data-icon="search"><span data-t="search"></span><kbd>⌘ K</kbd></button>
+      </nav>
+      <div class="recent"><span data-t="history"></span></div>
+      <div id="recent-chats"></div>
+      <div class="side-foot">
+        <button class="nav" data-action="devices">
+          <span class="pocket-art" aria-hidden="true"></span>
+          <span class="stack"><strong class="device-name" dir="auto">Tiiny</strong><small id="side-status"></small></span>
+          <span data-icon="right"></span>
+        </button>
+        <button class="nav" id="settings-open" data-icon="settings"><span data-t="settings"></span><small id="version">v0.1.8</small></button>
+        <button class="nav" id="guest-info" data-icon="clock" aria-haspopup="dialog" hidden><span class="stack"><strong data-t="guestSession"></strong><small id="guest-until"></small></span><span data-icon="right"></span></button>
+      </div>
+    </aside>
+    <main id="main">
+      <header id="toolbar">
+        <button class="icon-btn" id="unfold" data-icon="menu" data-label="menu" aria-controls="side"></button>
+        <button id="model-open" aria-haspopup="dialog" data-label="models"><span class="model-mark" data-icon="model"></span><span id="model-label"></span><span data-icon="down"></span></button>
+        <div class="flex"></div>
+        <button id="guest-status" data-icon="clock" aria-haspopup="dialog" data-label="guestSession" hidden><span data-t="guestName"></span><time id="guest-clock" role="timer" dir="ltr"></time></button>
+        <button id="device-open" data-action="devices" aria-haspopup="dialog"><span id="device-dot"></span><span class="device-name device-full" dir="auto">Tiiny</span><span data-icon="scan" id="device-symbol"></span></button>
+        <button id="quick-tasks" data-icon="list" data-t="tasks" hidden></button>
+        <button class="icon-btn" id="quick-new" data-action="new" data-icon="write" data-label="new"><span data-t="chat"></span></button>
+      </header>
+      <div id="connection" class="warning" role="status" hidden><span id="connection-message"></span><button id="reconnect" class="text-btn" data-t="retry"></button></div>
+      <div id="room" class="welcome">
+        <div id="room-head" hidden><button type="button" id="room-title"><span></span><i data-icon="dots"></i></button></div>
+        <div id="feed" tabindex="-1">
+          <div id="messages" class="measure" hidden></div>
+          <section id="tasks" class="measure" hidden>
+            <div class="titlebar">
+              <svg class="task-mark" viewBox="0 0 32 32" aria-hidden="true">
+                <path fill="url(#go-blue)" d="M0 6h4v4H0zM8 6h16v4H8zM0 14h4v4H0zM8 14h8v4H8zM0 22h4v4H0zM8 22h4v4H8zM16 21h4v4h4v4h-4v-4h-4zM24 21h4v4h-4zM28 17h4v4h-4z"/>
+                <path fill="#37caff" d="M28 2h4v4h-4z"/>
+              </svg>
+              <h1 data-t="taskCenter"></h1>
+              <button class="icon-btn" id="refresh" data-icon="refresh" data-label="refresh"></button>
+            </div>
+            <p class="sub" data-t="taskIntro"></p>
+            <div id="task-starters" role="group" data-label="taskStarters">
+              <button type="button" data-starter="brief" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h16v17H4v-2H2zM18 8h4v10h-2v2h-2z"/><path d="M5 6h10v2H5zm0 5h4v5H5zm6 0h4v2h-4zm0 3h4v2h-4zM18 8h2v9h-2z"/></svg>
+                <span class="stack"><strong data-t="brief"></strong><small data-t="briefNote"></small></span>
+              </button>
+              <button type="button" data-starter="industry" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h4v4H2zm7-4h4v8H9zm7-4h4v12h-4z"/><path d="M2 12h2v-2h2V8h2v2h2v2h2v-2h2V8h2V6h2V4h-4V2h8v8h-2V6h-2v2h-2v2h-2v2h-2v2h-2v-2H8v-2H6v2H4v2H2z"/></svg>
+                <span class="stack"><strong data-t="industry"></strong><small data-t="industryNote"></small></span>
+              </button>
+              <button type="button" data-starter="meeting">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h15v3h3v14h-3v3H3z"/><path d="M6 6h10v2H6zm0 5h6v2H6zm4 5h3v3h-3zm3 3h3v3h-3zm3-3h3v3h-3zm3-3h3v3h-3z"/></svg>
+                <span class="stack"><strong data-t="meeting"></strong><small data-t="meetingNote"></small></span>
+              </button>
+              <button type="button" data-starter="schedule" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v17H2z"/><path d="M5 1h3v6H5zm11 0h3v6h-3zM2 7h20v3H2zm8 5h3v2h3v3h-3v2h-3v-2H8v-3h2z"/></svg>
+                <span class="stack"><strong data-t="scheduleTask"></strong><small data-t="scheduleNote"></small></span>
+              </button>
+            </div>
+            <div id="task-filters" role="group" data-label="filterTasks">
+              <button data-filter="all" aria-pressed="true" data-t="allTasks"></button>
+              <button data-filter="active" aria-pressed="false" data-t="activeTasks"></button>
+              <button data-filter="scheduled" aria-pressed="false" data-t="scheduled"></button>
+              <button data-filter="history" aria-pressed="false" data-t="historyTasks"></button>
+            </div>
+            <span class="spinner" id="tasks-loading" role="status" data-label="checking" hidden></span>
+            <div id="task-list"></div>
+            <div id="empty" hidden><span data-icon="list"></span><strong></strong><p></p></div>
+          </section>
+        </div>
+        <div id="landing">
+          <div class="signature">
+            <canvas id="ribbon" aria-hidden="true"></canvas>
+            <canvas id="brand-pixels" aria-hidden="true" hidden></canvas>
+            <svg class="wordmark" viewBox="0 0 1086 241" aria-label="Tiiny Go" role="img"><use href="#logotype"/></svg>
+          </div>
+          <h1 data-t="hello"></h1>
+          <p class="sub" data-t="chatIntro"></p>
+        </div>
+        <div class="measure" id="dock">
+          <button id="bottom" class="icon-btn" data-icon="arrowDown" data-label="latest" hidden></button>
+          <div id="task-feedback" class="warning" role="alert" hidden>
+            <span><span id="feedback-message"></span><button id="voice-help" type="button" class="text-btn" hidden></button></span>
+            <button id="retry-task" class="text-btn" data-t="retrySend" hidden></button>
+            <button class="icon-btn" id="dismiss" data-icon="close" data-label="dismiss"></button>
+          </div>
+          <form id="task-form" autocomplete="off">
+            <div class="editor">
+              <p class="minor" id="report-hint" data-t="needsWeb" role="status" hidden></p>
+              <div id="task-options" hidden>
+                <button type="button" id="skill-chip" data-icon="blocks" aria-haspopup="dialog" hidden><span></span></button>
+                <button type="button" id="time-chip" data-icon="clock" aria-haspopup="dialog" hidden><span></span></button>
+              </div>
+              <div id="web-fields" hidden>
+                <label id="web-note" for="web-query"></label>
+                <div class="web-line">
+                  <span data-icon="search"></span>
+                  <textarea id="web-query" rows="1" dir="auto" data-label="webQuery" aria-describedby="web-note web-warning" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea>
+                  <button type="button" id="web-reset" data-label="useDraft" data-icon="refresh" hidden></button>
+                </div>
+                <div id="web-warning" class="danger" role="status" hidden></div>
+              </div>
+              <textarea id="task-text" rows="1" data-label="message" autocorrect="off" autocomplete="off" dir="auto" spellcheck="false"></textarea>
+              <div class="editor-actions">
+                <button type="button" id="mode-open" aria-haspopup="dialog"><span id="mode-icon"></span><span id="mode-label"></span><span data-icon="down"></span></button>
+                <label id="web-mode" hidden>
+                  <input type="checkbox" id="web-toggle" autocomplete="off" data-label="webSearch" aria-controls="web-fields">
+                  <span class="web-label" data-icon="globe"><span data-t="webShort"></span><span data-icon="check"></span></span>
+                </label>
+                <div class="flex"></div>
+                <span id="task-count" hidden></span>
+                <button id="imports-open" type="button" aria-haspopup="dialog"></button>
+                <button id="voice-start" type="button" data-label="dictate" data-icon="mic" aria-haspopup="dialog" hidden></button>
+                <button type="button" id="cancel-reply" class="round" data-label="stop" data-icon="stop" hidden></button>
+                <button type="submit" id="task-submit" class="round" data-label="send" data-icon="send" disabled></button>
+              </div>
+            </div>
+          </form>
+          <div class="actions" id="suggestions" role="group" data-label="chatStarters">
+            <button type="button" data-example="summary" data-icon="spark" data-t="summary"></button>
+            <button type="button" data-example="translate" data-icon="translate" data-t="translate"></button>
+            <button type="button" data-example="ideas" data-icon="bulb" data-t="ideas"></button>
+            <button type="button" data-example="writing" data-icon="write" data-t="writing"></button>
+          </div>
+          <div class="actions" id="task-actions" hidden>
+            <button type="button" id="skills-open" data-icon="blocks" data-t="skills" aria-haspopup="dialog"></button>
+            <button type="button" id="schedule-open" data-icon="clock" data-t="schedule" aria-haspopup="dialog"></button>
+            <button type="button" id="alerts-open" data-icon="bell" data-t="alerts" aria-haspopup="dialog"></button>
+          </div>
+          <div class="caption"><span id="local-note" data-icon="shield" data-t="tag"></span><span id="disclaimer" data-t="disclaimer"></span></div>
+        </div>
+      </div>
+      <div id="veil" hidden><span class="spinner"></span><span id="veil-msg"></span><button id="veil-retry" class="soft-btn" data-t="retry"></button><button id="guest-offline-end" class="text-btn danger" data-t="guestLogout" hidden></button></div>
+    </main>
+  </div>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header class="sheet-head"><h2 id="panel-title"></h2><button class="icon-btn" data-close data-icon="close" data-label="close"></button></header>
+    <div class="sheet-body" id="panel-body"></div>
+  </dialog>
+  <dialog id="devices" aria-labelledby="devices-title">
+    <header class="sheet-head"><h2 id="devices-title" data-t="devices"></h2><button class="icon-btn" data-close data-icon="close" data-label="close"></button></header>
+    <div class="sheet-body">
+      <div class="device-card">
+        <span class="pocket-art" aria-hidden="true"></span>
+        <div><strong class="device-name" dir="auto">Tiiny</strong><p id="device-model"></p></div>
+        <span id="pair-signal" aria-hidden="true" hidden><span data-icon="device"></span></span>
+        <span id="device-state"></span>
+      </div>
+      <p id="device-error" class="warning" role="alert" hidden></p>
+      <section id="owner-controls" hidden>
+          <div id="pair-routes" class="seg" role="group" data-label="connection">
+            <button id="route-lan" data-icon="wifi" data-t="lan" type="button" aria-pressed="true" class="selected"></button>
+            <button id="route-tail" data-icon="mesh" data-t="tail" type="button" aria-pressed="false"></button>
+            <button id="route-instant" data-icon="scan" data-t="instant" type="button" aria-pressed="false"></button>
+          </div>
+        <div id="new-pair">
+          <div id="route-guide">
+            <div id="route-status" class="line" hidden>
+              <strong id="tail-state" aria-live="polite"></strong>
+              <button type="button" id="route-refresh" class="text-btn" data-icon="refresh" data-t="recheck"></button>
+            </div>
+            <p class="sub" id="route-note"></p>
+            <div id="tail-address" class="line" hidden>
+              <span dir="ltr" id="tail-url"></span>
+              <button id="tail-copy" class="icon-btn" type="button" data-icon="copy" data-label="copyAddress"></button>
+            </div>
+          </div>
+          <label class="switch"><input type="checkbox" id="remember" checked><span data-t="keep"></span></label>
+          <p class="minor" id="term"></p>
+          <button class="primary full" id="pair-start" data-icon="scan" data-t="pair"></button>
+          <p class="minor" data-t="trusted"></p>
+        </div>
+        <section id="instant" hidden>
+          <p id="instant-error" class="warning" role="alert" hidden></p>
+          <p id="guest-voice-note" role="status" hidden></p>
+          <div id="instant-wait" role="status" hidden><span class="spinner"></span><span data-t="instantWait"></span></div>
+          <div id="instant-invite" hidden>
+            <div class="scan-head"><h2 data-t="scanTitle"></h2><p data-t="scanDetail"></p></div>
+            <div class="code-zone">
+              <canvas class="pair-wave" aria-hidden="true"></canvas>
+              <img id="instant-qr" width="202" height="202" data-label="instantInvite" alt="QR" draggable="false">
+            </div>
+            <div class="code-clock"><span data-icon="clock"></span><span data-t="guestExpiry"></span>
+              <time id="instant-expires" role="timer"></time>
+              <button type="button" id="instant-renew" data-icon="refresh" data-label="guestRefresh"></button>
+            </div>
+            <div class="dual">
+              <button class="primary" id="instant-copy" data-icon="copy" data-t="instantCopy"></button>
+              <button class="secondary" id="instant-end" data-t="instantStop"></button>
+            </div>
+            <p id="instant-summary" class="minor"></p>
+            <input id="instant-link" type="text" readonly hidden autocomplete="off" dir="ltr" data-label="instantInvite">
+          </div>
+          <div id="instant-active" hidden>
+            <div class="line"><h3 id="instant-count"></h3><button class="text-btn danger" id="instant-stop" data-t="instantStop"></button></div>
+            <div id="instant-guests"></div>
+            <p class="minor" id="instant-max" data-t="instantMax" hidden></p>
+          </div>
+          <div id="instant-setup">
+            <p class="sub" data-t="instantIntro"></p>
+            <h3 id="instant-length" data-t="instantLength"></h3>
+            <div id="instant-minutes" class="seg" role="group" data-label="instantLength">
+              <button type="button" data-minutes="15" data-t="minute15" aria-pressed="false"></button>
+              <button type="button" data-minutes="30" data-t="minute30" aria-pressed="false"></button>
+              <button type="button" data-minutes="60" data-t="minute60" aria-pressed="false"></button>
+              <button type="button" data-minutes="120" data-t="minute120" aria-pressed="true" class="selected"></button>
+            </div>
+            <p class="minor" id="guest-includes" data-t="guestAll"></p>
+            <div class="instant-warning"><span data-icon="globe"></span><p data-t="instantPrivacy"></p></div>
+            <button type="button" class="primary full" id="instant-start" data-icon="scan" data-t="instantCreate"></button>
+          </div>
+          <p class="minor" id="instant-help" data-t="instantAuto"></p>
+        </section>
+        <div id="pairing" hidden>
+          <div id="qr-route"></div>
+          <div class="code-zone"><canvas class="pair-wave" aria-hidden="true"></canvas><img id="pair-qr" width="202" height="202" alt="QR"></div>
+          <div id="expires"></div>
+          <p class="sub" id="scan-note"></p>
+          <code id="fingerprint" dir="ltr" hidden></code>
+          <div class="dual"><button class="primary" id="link-copy" data-t="copyCode"></button><button class="secondary" id="pair-stop" data-t="endPair"></button></div>
+          <input type="text" id="pair-link" data-label="codeHint" readonly hidden>
+        </div>
+        <h3 id="phones-title" data-t="phones"></h3>
+        <div id="phones"></div>
+        <details id="cert"><summary data-t="cert"></summary><code dir="ltr"></code></details>
+      </section>
+      <section id="phone-controls" hidden><p id="session-info" class="sub"></p><p class="minor" id="remote-bookmark" data-t="bookmark" hidden></p><p class="minor" data-t="shared"></p><button class="secondary full danger" id="logout" data-t="logout"></button></section>
+    </div>
+  </dialog>
+  <dialog id="voice" aria-labelledby="voice-title" aria-describedby="voice-hint">
+    <div class="sheet-body">
+      <div class="titlebar"><h2 id="voice-title" aria-live="polite"></h2><span class="voice-time"><span class="voice-caption" data-icon="mic" data-t="careVoice"></span><strong id="voice-time">00:00</strong> / 00:18</span></div>
+      <div class="voice-plot" aria-hidden="true"><canvas id="voice-wave" width="640" height="136"></canvas><span class="spinner" id="voice-spinner"></span></div>
+      <p id="voice-hint" class="sub"></p>
+      <div class="dual"><button id="voice-cancel" class="secondary" autofocus data-t="cancel"></button><button id="voice-finish" class="primary" data-icon="check" data-t="finish" disabled></button></div>
+    </div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <div class="sheet-body"><h2 id="confirm-title"></h2><p id="confirm-body" class="sub"></p>
+    <div class="dual"><button class="secondary" data-close autofocus data-t="cancel"></button><button class="primary" id="confirm-accept"></button></div></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

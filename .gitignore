@@ -23,3 +23,10 @@ dist/
 studio/
 maintainer/
 preview/
+__pycache__/
+*.py[cod]
+*.apk
+secrets/
+runtime/
+*.crt
+node_modules/

@@ -1,6 +1,16 @@
 [Tiiny Go](README.md) / Security
 
-# Data and access in Tiiny Go Live
+# Data and access
+
+## Pocket Web Agent
+
+The container runs as UID 10001 with a read-only root filesystem. Its private volume retains the HTTPS identity, chats, tasks, remembered phones and optional push subscriptions. Protect the volume and restrict access to the Docker engine. Use a trusted private network, a dedicated hostname and a trusted certificate. Browser cookies can cross ports on the same hostname.
+
+The operator registers the HTTPS origin and issues a one-use manager link. Share links and fingerprints only through trusted channels. The service accepts no credentials on the HTTP setup page. The model key authorizes backend model calls only. Keep it out of Git, browser forms, logs and screenshots. The default bridge connection uses HTTP. Use HTTPS if the gateway is outside the trusted device.
+
+A paired phone can see the shared workspace. Remove an untrusted phone under **Device & pairing**. Files are sent to the agent when imported. Chat requests send recent conversation context, including any document excerpts you submit. The agent also sends task instructions and completed voice clips to the configured model gateway for processing. The gateway can route requests to a local or cloud model. Check routing and retention settings before using sensitive content. Optional web searches send the approved query to Parallel. Optional task alerts contact the browser push provider. This configuration does not open a guest relay.
+
+## Mac Live
 
 These notes cover the Mac-hosted 0.1.7 private preview. Pocket runs the model. The Mac hosts the web interface and stores the personal workspace.
 

@@ -4,8 +4,8 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/triskn/Tiiny-Go/tree/agent-store"><strong>Web Agent source and setup</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/triskn/Tiiny-Go/blob/agent-store/SECURITY.md">Data and access</a> &nbsp;·&nbsp;
+  <a href="docs/web-agent.md"><strong>Web Agent setup</strong></a> &nbsp;·&nbsp;
+  <a href="SECURITY.md#pocket-web-agent">Data and access</a> &nbsp;·&nbsp;
   <a href="docs/guide.md">Mac Live guide</a>
 </p>
 
@@ -22,7 +22,7 @@ The Web Agent automatically finds available chat and speech recognition models t
 
 *Web Agent screens with simulated model status and a sample conversation.*
 
-**Agent Store integration preview.** The [agent-store branch](https://github.com/triskn/Tiiny-Go/tree/agent-store) includes the Linux ARM64 build and setup instructions. Store approval, installation through TiinyOS and testing on a physical Pocket are still pending.
+**Agent Store integration preview.** Select `triskn/Tiiny-Go` and branch `main` for the Linux ARM64 build. Follow the [Web Agent setup guide](docs/web-agent.md) to configure the gateway and approve the owner. Store approval, installation through TiinyOS and testing on a physical Pocket are still pending.
 
 1. Have the operator grant model access and issue a private manager link after approving the owner.
 2. Open the link and choose **Device & pairing → Pair phone**. Scan the code on your own phone over the same Wi-Fi network.
@@ -34,4 +34,4 @@ Paired phones share chats and tasks. The Store preview has no public guest links
 
 This separate private preview lets invited testers offer temporary guest access. Keep Live open and your Mac awake. Requires an Apple silicon Mac running macOS 13 or later.
 
-[Set up Live](docs/guide.md) · [Invite a guest](docs/guide.md#guest-access) · [Troubleshoot voice input](docs/help.md#voice-input) · [Live data and access](SECURITY.md)
+[Set up Live](docs/guide.md) · [Invite a guest](docs/guide.md#guest-access) · [Troubleshoot voice input](docs/help.md#voice-input) · [Live data and access](SECURITY.md#mac-live)
