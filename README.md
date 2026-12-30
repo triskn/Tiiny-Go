@@ -4,41 +4,34 @@
 </picture>
 
 <p align="center">
-  <a href="docs/guide.md"><strong>Get started</strong></a> &nbsp;·&nbsp;
-  <a href="docs/guide.md#guest-access">Guests</a> &nbsp;·&nbsp;
-  <a href="docs/help.md#voice-input">Voice</a> &nbsp;·&nbsp;
-  <a href="docs/help.md">Help</a>
+  <a href="https://github.com/triskn/Tiiny-Go/tree/agent-store"><strong>Web Agent source and setup</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/triskn/Tiiny-Go/blob/agent-store/SECURITY.md">Data and access</a> &nbsp;·&nbsp;
+  <a href="docs/guide.md">Mac Live guide</a>
 </p>
 
-**Tiiny Go Live** lets you chat with a model on Tiiny Pocket from your phone’s browser. Pair your own phone to pick up a conversation, or give a visitor a one-time code to try Pocket with a separate history.
+**Tiiny Go** lets you chat from your phone’s browser, dictate a draft, ask about a passage in a PDF or schedule a task.
 
-Your Mac hosts the workspace. Keep it awake with Live open while you use your phone or run scheduled tasks.
+## Pocket Web Agent 0.1.8
 
-> **Private preview · 0.1.7** for Apple silicon Macs running macOS 13 or later. This repository contains the guide and examples. The app is available to invited testers only.
-
-## Let someone try your Pocket
-
-On the Mac, open **Device & pairing → 5G guest access → Create 5G QR code**. Your guest can scan it on mobile data or Wi-Fi and ask a question without installing an app.
+The Web Agent automatically finds available chat and speech recognition models through the TiinyOS gateway. Open **Models** to see which ones are ready. If you prefer a specific model, you can set its ID during setup.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/guest-dark.png">
-  <img src="docs/images/guest-light.png" width="100%" alt="On the Mac, the host selects 5G guest access. On the phone, a guest asks what to pack for a hike.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/agent-dark.png">
+  <img src="docs/images/agent-light.png" width="100%" alt="The Models panel shows Chat &amp; Tasks and Voice Input ready. A paired phone shows a recipe and an editable follow-up question.">
 </picture>
 
-*Example screens from the preview with simulated device status and a sample conversation.*
+*Web Agent screens with simulated model status and a sample conversation.*
 
-Each code works once and expires after **5 minutes** if unused. Each guest gets **30 minutes** after scanning. You can host up to **3 guests** at a time with a different code for each person.
+**Agent Store integration preview.** The [agent-store branch](https://github.com/triskn/Tiiny-Go/tree/agent-store) includes the Linux ARM64 build and setup instructions. Store approval, installation through TiinyOS and testing on a physical Pocket are still pending.
 
-Cloudflare relays guest traffic through your Mac. Use sample material and keep private files out of guest sessions.
+1. Have the operator grant model access and issue a private manager link after approving the owner.
+2. Open the link and choose **Device & pairing → Pair phone**. Scan the code on your own phone over the same Wi-Fi network.
+3. Tap the microphone to dictate a question. Review the draft, then send it.
 
-## Use your own phone
+Paired phones share chats and tasks. The Store preview has no public guest links. Check your gateway settings before sending private material, as requests can go to local or cloud models.
 
-Choose **Same Wi-Fi → Pair phone** for a phone you trust. It can read your tasks and manage your chats.
+## Tiiny Go Live 0.1.7 for Mac
 
-| What you want to do | Where to start |
-| --- | --- |
-| Turn a transcript into action items | Open **Tasks → Meeting notes** and paste the text. |
-| Ask about a passage in a PDF | Import the file, review the extracted text and add the passage to your draft. |
-| Dictate a question | Check that **Voice Input** says **Ready** on the Mac. Tap the microphone and review the draft before sending. |
+This separate private preview lets invited testers offer temporary guest access. Keep Live open and your Mac awake. Requires an Apple silicon Mac running macOS 13 or later.
 
-[Pair a phone](docs/guide.md#personal-phone) · [Try a task](docs/guide.md#tasks-and-drafts) · [Check voice input](docs/help.md#voice-input) · [Data and access](SECURITY.md)
+[Set up Live](docs/guide.md) · [Invite a guest](docs/guide.md#guest-access) · [Troubleshoot voice input](docs/help.md#voice-input) · [Live data and access](SECURITY.md)
