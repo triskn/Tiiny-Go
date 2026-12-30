@@ -1,53 +1,54 @@
-[Tiiny Go](../README.md) / Start here
+[Tiiny Go](../README.md) / User guide
 
-# Set up Tiiny Go Live
+# Use Tiiny Go on your computer and phone
 
-This guide covers the **0.1.7 private preview**. You need a Tiiny Pocket selected in TiinyOS, an Apple silicon Mac running macOS 13 or later, the preview app from your host and a phone with a browser. The examples below use simulated data.
+Tiiny Go Web Agent 0.1.8 lets you use the same workspace in both browsers. Start with the private manager link for your Tiiny Pocket. If you manage the installation yourself, [configure the Web Agent and authorize the owner](web-agent.md#approve-the-owner) first.
 
-## Connect the Mac
+## Open your workspace
 
-1. Use a trusted private network. The Mac sends sign-in and model requests to Pocket over unencrypted HTTP. Check the Pocket address in TiinyOS before entering credentials.
-2. In TiinyOS, load a chat model. For dictation, also load `Qwen/Qwen3-ASR-1.7B`.
-3. Open **Tiiny Go Live**. If the selected Pocket is missing, choose **Search again**. Stop if the address does not match.
-4. Select **Pocket password** or **Model API key**, enter it on the Mac, confirm the trusted network and click **Open Tiiny Go**. Keep Live open and the Mac awake.
-5. Try a text question. To offer dictation, click the model name at the top of Live and check that **Voice Input** says **Ready**. [Get help with voice input](help.md#voice-input).
+1. Open the one-time link on your computer within five minutes. If the browser asks you to verify the certificate, compare the fingerprint with the one the operator provided through a trusted channel. Stop if they differ.
+2. Open **Models**. Check **Chat & Tasks** before starting a conversation. Dictation also needs **Voice Input** to be ready.
+3. Start a chat. For a quick test, ask “What can I make for lunch with tomatoes, basil and bread?”
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/workspace-dark.png">
-  <img src="images/workspace-light.png" width="100%" alt="Live workspace with the chat composer and Tasks menu on the Mac.">
+  <img src="images/workspace-light.png" width="100%" alt="The Tiiny Go workspace on a computer with New chat, Tasks and Search chats in the sidebar.">
 </picture>
 
-## Personal phone
+## Pair your phone
 
-Put your own phone on the same trusted Wi-Fi as the Mac. Open **Device & pairing → Same Wi-Fi** and decide whether to remember it. Select **Pair phone** and scan with the phone camera. If your browser asks about the local certificate, verify its SHA-256 fingerprint against the Mac. Stop if you cannot verify it.
+Connect your phone to the same trusted Wi-Fi as your Pocket. On your computer, open **Device & pairing**, choose whether to remember the phone, then select **Pair phone**. Scan the QR code with your phone camera within five minutes. Keep the code private.
 
-A temporary pairing lasts up to 24 hours and ends when Live restarts. A remembered pairing can last up to 30 days. To revoke it, select **Remove** under **Paired phones** on the Mac. Closing the browser leaves the pairing active.
+Open the lunch conversation in your phone’s browser and ask, “Which steps can I do an hour ahead?” Your phone can also see the rest of your chats and tasks.
 
-## Guest access
-
-1. Choose **Device & pairing → 5G guest access**. Confirm the Mac has internet access. A guest can use mobile data or Wi-Fi.
-2. Click **Create 5G QR code**. Wait for the link check to finish, then show the code to one person. Create a fresh code for the next guest.
-3. Ask the guest to check for **Guest** and a countdown at the top of the page. Try asking *What should I pack for a morning hike?*
-4. On the Mac, choose **End access** for one visitor or **Stop access** for everyone. Visitors can also tap the countdown and choose **End session**.
-
-Cloudflare relays guest content over a temporary public link. Keep the link and QR code private. Unused codes expire in 5 minutes. Each session lasts 30 minutes from scanning, with up to 3 active guests. Save any result you need before the session ends.
-
-## Tasks and drafts
+**Remember this phone** is selected by default and keeps the pairing for up to 30 days. Clear it for a temporary pairing that lasts up to 24 hours and ends if the service restarts. Closing the tab leaves access in place. To revoke it, open **Device & pairing → Paired phones** on your computer and choose **Remove** next to that phone.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png"><img src="images/home-light.png" width="43%" alt="Chat on a paired phone"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png"><img src="images/home-light.png" width="40%" alt="Chat in a paired phone browser"></picture>
   &nbsp; &nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="images/tasks-dark.png"><img src="images/tasks-light.png" width="43%" alt="Tasks and meeting notes on a paired phone"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="images/tasks-dark.png"><img src="images/tasks-light.png" width="40%" alt="Tasks on a phone, including Meeting notes and Schedule a task"></picture>
 </p>
 
-On a paired phone, tap **Tasks → Meeting notes**. Paste this sample and submit it.
+*These screens use sample data. Your models and conversations will vary.*
 
-> The team chose the blue cover. We still need a title. The editor will send three options by Friday.
+## Dictate a message
 
-Check whether the result separates the decision from the open question and gives the action to the editor. You can schedule a task once or daily. Guests can run one-time tasks only.
+Use a browser that trusts the HTTPS certificate and allow microphone access when prompted. Tap the microphone, speak for up to 18 seconds and tap **Done**. Your recording goes to the configured speech model for transcription. Edit the draft and tap **Send** when you’re ready.
 
-For a document, tap the paperclip and choose a text-based PDF, DOCX, TXT, MD or CSV file up to 10 MB. The file goes to the host for extraction as soon as you choose it. Review the text and select **Add to draft** before sending. Scanned pages need selectable text.
+## Ask about a document
 
-For dictation, tap the microphone, speak for up to 18 seconds and tap **Done**. Check the editable transcript, then send it yourself.
+Use the paperclip to choose a PDF, DOCX, TXT, MD or CSV file up to 10 MB. Selecting a file sends it to the Web Agent for text extraction. Scanned PDFs need text recognition first.
 
-[Troubleshooting](help.md) · [Data and access](../SECURITY.md) · [Back to the overview](../README.md)
+In the editable text box, keep the passage you want to discuss. Choose **Add to draft**, add your question and send the message. For example, ask “Which dates are firm, and which ones are still tentative? Quote the lines you used.”
+
+## Run a task
+
+Open **Tasks → Meeting notes** and try this sample.
+
+> We chose the blue cover. The title is still open. The editor will send three options by Friday.
+
+Check that the result separates the decision from the open question and assigns the next step to the editor. Include any text the task needs in its instructions. Tasks don’t read your chats.
+
+Use **Schedule a task** to run a task once or daily. Keep the Web Agent running with access to a chat model. You can close the browser and return to **Tasks** for the result.
+
+[Troubleshooting](help.md) · [Data and access](../SECURITY.md#pocket-web-agent) · [Web Agent setup](web-agent.md)

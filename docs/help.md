@@ -1,53 +1,42 @@
 [Tiiny Go](../README.md) / Troubleshooting
 
-# Troubleshooting Live 0.1.7
+# Troubleshoot Tiiny Go
+
+## Opening the workspace
+
+| What you see | What to check |
+| --- | --- |
+| Model access required | The operator needs to grant model access in TiinyOS and recreate the container with the updated settings. |
+| Waiting for owner approval | Ask the operator for a [one-time manager link](web-agent.md#approve-the-owner). Model access alone doesn’t unlock the workspace. |
+| Invalid or expired link | The manager link works once and expires after five minutes. Request a fresh one privately. |
+| The certificate fingerprint differs | Stop and verify the device address, port and certificate with the operator. |
+| Chat is unavailable | Open **Models**. Check that TiinyOS has a chat model ready and that Tiiny Go can use it. |
+
+## Pairing a phone
+
+Connect the phone to the same trusted Wi-Fi as your Pocket. On your computer, open **Device & pairing → Pair phone** and scan a new code. The code expires after five minutes. If the phone cannot reach the page, check the approved hostname, port and HTTPS certificate with your operator.
+
+A temporary pairing ends when the service restarts. Pair the phone again if its access has expired. To remove an old phone, open **Device & pairing → Paired phones** and select **Remove**.
 
 ## Voice input
 
-> Speech recognition is unavailable. Please try again later.
-
-You can still type your question. Pocket uses a separate model for dictation, so chat can work while voice is unavailable.
-
-**Using a guest code?** Ask the person who gave you the code to check **Voice Input** on their Mac. Tell them whether the warning appeared as soon as you tapped the microphone, while recording or after you tapped **Done**.
-
-**Hosting the session or using your own phone?**
-
-1. On the Mac, click the model name at the top of Tiiny Go Live and find **Voice Input**.
-2. If it says **Not loaded**, open **Models** in TiinyOS on the Mac. Find **Qwen3-ASR-1.7B** and load it on the selected Pocket. If it’s already loaded, check that the account or model key used by Live can access `Qwen/Qwen3-ASR-1.7B`.
-3. Once **Voice Input** says **Ready**, tap the microphone on the phone again. In 0.1.7 the previous warning can stay on screen after voice becomes available.
+Open **Models** and check **Voice Input**. Chat and dictation use separate models. You can keep typing while the speech model loads.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/models-dark.png">
-  <img src="images/models-light.png" width="432" alt="Sample model panel with Chat & Tasks and Voice Input both marked Ready.">
+  <img src="images/models-light.png" width="432" alt="Sample model status with Chat &amp; Tasks and Voice Input both ready.">
 </picture>
 
-*Example of the model menu when both chat and voice are ready.*
+*Example model status. Your model names may differ.*
 
-### If recording still fails
+- If the microphone is unavailable, use a browser that trusts the HTTPS certificate and allow microphone access for the page.
+- If speech recognition is unavailable, check that the configured speech model is loaded in TiinyOS and accessible to Tiiny Go.
+- If recording stops, keep the page visible and try a short sentence. Tap **Done** to transcribe it.
 
-| What you see | What to try |
-| --- | --- |
-| A request for microphone access | Allow the browser to use the microphone for this page if you want to dictate. You can keep typing if you prefer. |
-| No audio input | Check the microphone and close any other app using it. |
-| Pocket is busy | Wait for the current reply or task to finish before recording. |
-| Recording interrupted | Keep the page open and visible. Tap the microphone again to start a new recording. |
-| Recording too short or no speech detected | Speak a short sentence close to the microphone, then tap **Done**. |
-| The same warning during recording or after **Done** | Ask the host to recheck **Voice Input**. If it still says **Ready**, try a short, non-sensitive phrase. If that fails, [report the step that failed](#reporting-a-problem) without sharing the recording. |
+## Documents and tasks
 
-## Connection and access
+If a PDF yields no text, check that you can select the text and that the file is unencrypted. Run text recognition on scanned pages before importing them.
 
-| Symptom | What to check |
-| --- | --- |
-| Pocket is missing on the Mac | Select the device in TiinyOS, check local network access and choose **Search again**. |
-| The workspace won’t open | Confirm a chat model is loaded and available to the chosen account or key. |
-| A personal phone can’t connect | Check the phone and Mac are on the same trusted Wi-Fi. Check the certificate fingerprint on the Mac. |
-| Guest code expired or already used | Ask for a new one. Each code admits one guest and expires after 5 minutes if unused. |
-| No new guest code | Check the Mac’s internet access. Cancel any unused code and check the three-guest limit. |
-| A task stopped | Check Live is still open and the Mac is awake. Review the task history before submitting it again. |
-| PDF import returns no text | Check that the PDF contains selectable text and is not encrypted. |
+If a scheduled task has no result, open **Tasks** and check its status before submitting it again. Check the scheduled time, the Web Agent’s connection to TiinyOS and the availability of its default chat model.
 
-## Reporting a problem
-
-Use the bug form for reproducible problems. Include the app version, operating system, browser, connection type and the exact step that failed. Replace personal material with a short example. Leave out QR codes, addresses, private links, logs and credentials.
-
-[Report a security concern privately](../SECURITY.md#reporting) · [Setup guide](guide.md)
+[Report a reproducible problem](https://github.com/triskn/Tiiny-Go/issues/new?template=bug.yml) using a fictional example. For security concerns, follow the [private reporting instructions](../SECURITY.md#reporting).

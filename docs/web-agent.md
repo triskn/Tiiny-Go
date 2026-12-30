@@ -1,18 +1,20 @@
-[Tiiny Go](../README.md) / Web Agent
+[Tiiny Go](../README.md) / Web Agent setup
 
-# Set up the Pocket Web Agent
+# Set up Tiiny Go Web Agent 0.1.8
 
-**Agent Store integration preview · 0.1.8** for Linux ARM64. The Web Agent runs the Tiiny Go workspace inside a container. The [Mac Live 0.1.7 guide](guide.md) covers a separate Mac-hosted preview.
+Use the Linux ARM64 build to run Tiiny Go on a Tiiny Pocket. The Web Agent hosts the workspace and runs scheduled tasks. Once you have a manager link, follow the [user guide](guide.md) to open the workspace and pair your phone.
 
-Pair a trusted phone to chat, review a voice draft, import text or schedule a task. The workspace and scheduler live on the container host. Leave that host running with the same private volume and a valid model grant. The Store configuration keeps model management, automatic Tailscale discovery and public guest tunnels off.
+## Before you start
 
-**Deployment status.** Store approval, TiinyOS installation, automatic owner approval, actual Pocket inference and physical phone routing still need verification. An operator must be able to run the private link command below. An installation that only injects model settings stops at the setup page until an owner is approved.
+You need a running container with persistent storage, a trusted HTTPS address and permission to use models through the TiinyOS gateway. Keep the host online with its data volume attached so scheduled tasks can run.
+
+The operator must be able to run the [owner authorization command](#approve-the-owner) on the host or through a trusted launcher. Model settings alone leave the workspace locked. Manage models in TiinyOS.
 
 ## Model selection
 
 Open **Models** to check the detected chat and speech models. Tasks refresh the inventory before running. Dictation checks again before sending audio. If a model is still loading or its state is inconsistent, voice input stays unavailable until a ready recognizer is found. Chat can continue without voice.
 
-Set either model ID during installation to keep that default. When a pinned model is unavailable, the corresponding task or dictation stays unavailable. You can still select another available model for a chat.
+To choose a default model, set its ID during installation. When a pinned model is unavailable, the corresponding task or dictation stays unavailable. You can still select another available model for a chat.
 
 ## Build and test
 
@@ -36,7 +38,7 @@ The additional `tests/integration.py` suite exercises the underlying two-listene
 
 ## Configure the Store service
 
-Select `triskn/Tiiny-Go` and branch `main`. The root [Compose file](../compose.yaml) declares one UI port, TCP 8080. The platform builds the [Dockerfile](../Dockerfile), replaces the build with its registry image and assigns a host port. Keep one instance and a persistent named volume for `/data`.
+Select `triskn/Tiiny-Go` and branch `main`. The root [Compose file](../compose.yaml) declares one UI port, TCP 8080. For Agent Store deployments, build from the [Dockerfile](../Dockerfile) and use the host port assigned by the platform. Keep one instance and a persistent named volume for `/data`.
 
 | Runtime variable | Behavior |
 | --- | --- |
@@ -57,11 +59,11 @@ The configured gateway can route requests to local or cloud models. Check the ro
    ```
 
 3. Verify the HTTPS fingerprint through a trusted channel. Open the private link within five minutes. It works once. For a fresh link on the same deployment, repeat the command without the origin. The operator must deliver this link privately.
-4. From **Device & pairing → Same Wi-Fi**, choose **Pair phone** and scan the new code on a trusted phone. A browser-trusted certificate and microphone permission are needed for dictation. A phone shares the personal workspace.
+4. Connect your phone to the same trusted Wi-Fi as your Pocket. On your computer, choose **Device & pairing → Pair phone** and scan the code with your phone. A browser-trusted certificate and microphone permission are needed for dictation. A phone shares the personal workspace.
 
 The same TCP port accepts a plain launch request and a direct TLS connection. After setup the launch page redirects to the approved HTTPS manager. The platform must preserve TLS and the original host and port. A plaintext-only reverse proxy cannot carry this flow. If the assigned address changes, set `TIINY_PUBLIC_ORIGIN` to the new address, recreate the service with the original volume, confirm the new fingerprint and pair again.
 
-## Local preview
+## Local test
 
 For a local test with an authorized gateway, set the gateway variables privately in the host environment. The production Compose file leaves port selection to the installer. A local one-off service can instead bind loopback.
 
@@ -71,4 +73,4 @@ docker compose run -d --name tiiny-go-test -p 127.0.0.1:51437:8080 go
 docker exec tiiny-go-test python3 -IB /app/code/store.py link https://127.0.0.1:51437
 ```
 
-Only the host browser can reach this loopback example. Stop it with `docker stop tiiny-go-test`. Keep the named data volume if you need the workspace. See [data and access](../SECURITY.md#pocket-web-agent) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+Only a browser on the host can reach this loopback example. Stop it with `docker stop tiiny-go-test`. Keep the named data volume if you need the workspace. See [data and access](../SECURITY.md#pocket-web-agent) and [third-party notices](../THIRD_PARTY_NOTICES.md).

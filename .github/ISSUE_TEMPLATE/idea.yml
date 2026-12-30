@@ -8,7 +8,7 @@ body:
   - type: textarea
     id: task
     attributes:
-      label: What were you trying to do on your Mac or phone?
+      label: What were you trying to do on your computer or phone?
     validations:
       required: true
   - type: textarea

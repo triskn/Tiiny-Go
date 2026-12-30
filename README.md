@@ -1,37 +1,40 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-dark.png">
-  <img src="docs/images/cover-light.png" width="100%" alt="Tiiny Go. Your Pocket, on any screen. Tiiny Pocket beside a phone running the chat interface.">
+  <img src="docs/images/cover-light.png" width="100%" alt="Tiiny Go on a laptop and a phone, showing the same browser workspace.">
 </picture>
 
 <p align="center">
-  <a href="docs/web-agent.md"><strong>Web Agent setup</strong></a> &nbsp;·&nbsp;
-  <a href="SECURITY.md#pocket-web-agent">Data and access</a> &nbsp;·&nbsp;
-  <a href="docs/guide.md">Mac Live guide</a>
+  <a href="docs/guide.md"><strong>User guide</strong></a> &nbsp;·&nbsp;
+  <a href="docs/web-agent.md">Set up the Web Agent</a> &nbsp;·&nbsp;
+  <a href="docs/help.md">Troubleshooting</a> &nbsp;·&nbsp;
+  <a href="SECURITY.md#pocket-web-agent">Data and access</a>
 </p>
 
-**Tiiny Go** lets you chat from your phone’s browser, dictate a draft, ask about a passage in a PDF or schedule a task.
+# Tiiny Go
 
-## Pocket Web Agent 0.1.8
+Start a conversation on your computer and pick it up on your phone. **Tiiny Go** gives both browsers access to the same chats and tasks on your Tiiny Pocket. You don’t need a separate mobile app.
 
-The Web Agent automatically finds available chat and speech recognition models through the TiinyOS gateway. Open **Models** to see which ones are ready. If you prefer a specific model, you can set its ID during setup.
+## Connect your phone
+
+1. Open Tiiny Go on your computer using your one-time manager link. If you’re setting up **Web Agent 0.1.8** for the first time, follow the [setup guide](docs/web-agent.md) to configure model access and authorize the owner.
+2. Connect your phone to the same trusted Wi-Fi as your Pocket. On your computer, choose **Device & pairing → Pair phone**.
+3. Scan the code with your phone’s camera. Open a recent chat and ask your next question.
+
+Only pair a phone you trust. It can read and delete chats, create tasks and cancel schedules. Tiiny Go remembers the phone for up to 30 days by default.
+
+## Try it across two screens
+
+**Ask about a document.** On your computer, import a recipe from a PDF with selectable text. Keep the recipe in the text box, choose **Add to draft**, and ask how to make two servings. In the kitchen, open the same chat on your phone and ask what you can prepare ahead of time.
+
+**Dictate a follow-up.** When **Voice Input** is ready, tap the microphone, speak and tap **Done**. You can edit the transcript before sending it.
+
+**Schedule a task.** Open **Tasks** to turn meeting notes into action items or schedule work to run once or daily. You can close the tab and check the result later while the Web Agent stays online.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/agent-dark.png">
-  <img src="docs/images/agent-light.png" width="100%" alt="The Models panel shows Chat &amp; Tasks and Voice Input ready. A paired phone shows a recipe and an editable follow-up question.">
+  <img src="docs/images/agent-light.png" width="100%" alt="The Models panel and a phone chat about tomato bruschetta, with a follow-up question ready to edit.">
 </picture>
 
-*Web Agent screens with simulated model status and a sample conversation.*
+*The screenshots use sample data. Open **Models** to see which chat and speech models are ready on your system.*
 
-**Agent Store integration preview.** Select `triskn/Tiiny-Go` and branch `main` for the Linux ARM64 build. Follow the [Web Agent setup guide](docs/web-agent.md) to configure the gateway and approve the owner. Store approval, installation through TiinyOS and testing on a physical Pocket are still pending.
-
-1. Have the operator grant model access and issue a private manager link after approving the owner.
-2. Open the link and choose **Device & pairing → Pair phone**. Scan the code on your own phone over the same Wi-Fi network.
-3. Tap the microphone to dictate a question. Review the draft, then send it.
-
-Paired phones share chats and tasks. The Store preview has no public guest links. Check your gateway settings before sending private material, as requests can go to local or cloud models.
-
-## Tiiny Go Live 0.1.7 for Mac
-
-This separate private preview lets invited testers offer temporary guest access. Keep Live open and your Mac awake. Requires an Apple silicon Mac running macOS 13 or later.
-
-[Set up Live](docs/guide.md) · [Invite a guest](docs/guide.md#guest-access) · [Troubleshoot voice input](docs/help.md#voice-input) · [Live data and access](SECURITY.md#mac-live)
+The TiinyOS gateway can route requests to local or cloud models. Check your settings before sharing sensitive material. [See what happens to files, voice clips and messages](SECURITY.md#pocket-web-agent).

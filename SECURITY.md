@@ -4,33 +4,32 @@
 
 ## Pocket Web Agent
 
-The container runs as UID 10001 with a read-only root filesystem. Its private volume retains the HTTPS identity, chats, tasks, remembered phones and optional push subscriptions. Protect the volume and restrict access to the Docker engine. Use a trusted private network, a dedicated hostname and a trusted certificate. Browser cookies can cross ports on the same hostname.
+Tiiny Go keeps chats, tasks, remembered phones, the HTTPS identity and optional push subscriptions in the Web Agent’s persistent volume. A paired phone can read and delete chats, create tasks and cancel schedules. Pair only devices you trust. The default **Remember this phone** setting grants access for up to 30 days.
 
-The operator registers the HTTPS origin and issues a one-use manager link. Share links and fingerprints only through trusted channels. The service accepts no credentials on the HTTP setup page. The model key authorizes backend model calls only. Keep it out of Git, browser forms, logs and screenshots. The default bridge connection uses HTTP. Use HTTPS if the gateway is outside the trusted device.
+Closing a browser tab leaves the phone paired. To revoke access, open **Device & pairing → Paired phones** on your computer and choose **Remove**. Revoking access cannot erase copies already saved on the phone.
 
-A paired phone can see the shared workspace. Remove an untrusted phone under **Device & pairing**. Files are sent to the agent when imported. Chat requests send recent conversation context, including any document excerpts you submit. The agent also sends task instructions and completed voice clips to the configured model gateway for processing. The gateway can route requests to a local or cloud model. Check routing and retention settings before using sensitive content. Optional web searches send the approved query to Parallel. Optional task alerts contact the browser push provider. This configuration does not open a guest relay.
+### Where your data goes
 
-## Mac Live
-
-These notes cover the Mac-hosted 0.1.7 private preview. Pocket runs the model. The Mac hosts the web interface and stores the personal workspace.
-
-| Connection | What travels over it |
+| Action | What happens |
 | --- | --- |
-| Personal phone to Mac | The phone connects over HTTPS. A paired phone can read tasks and manage chats. Only pair a device you trust. |
-| Guest phone to Mac | A temporary public URL uses Cloudflare to relay messages, files, audio and replies. Use non-sensitive examples. |
-| Mac to Pocket | Sign-in and model requests travel over unencrypted HTTP. Use a trusted private network and verify the device address before signing in. |
-| Optional services | When Web search is on, the search query goes to Parallel. Scheduled searches repeat that query. Optional task alerts use the browser’s push service without task text. |
+| Import a document | Selecting the file sends it to the Web Agent for text extraction, even before you send a message. |
+| Send a message | The configured model gateway receives recent conversation context, including document excerpts you submit. |
+| Dictate or transcribe audio | The gateway receives recorded audio for transcription. You can review the text before sending it in a chat. |
+| Run a task | The gateway receives the task instructions. Scheduled work runs on the Web Agent host. |
+| Enable web search | The approved query goes to Parallel. Scheduled searches repeat the query on each run. |
+| Enable task alerts | The browser’s push provider handles notifications without task text. |
 
-## What stays after a session
+The TiinyOS gateway can route requests to local or cloud models. Check routing and retention settings before using sensitive content.
 
-Live keeps personal chats and tasks on the Mac. Closing a tab does not revoke a paired phone. Use **Device & pairing → Paired phones → Remove** to revoke it.
+### Operator settings
 
-Each guest has a separate in-memory history. Ending a session removes access to that history. It cannot recall anything already copied by a guest or relayed over the network. Use **End access** for one guest or **Stop access** for all guests.
-
-Choosing a file uploads it for processing before you send a message. Dictation sends audio for transcription when you finish recording. Review the extracted text or transcript before adding it to a conversation.
+- Use a trusted private network, a dedicated hostname and a trusted HTTPS certificate. Browser cookies can cross ports on the same hostname.
+- Register the HTTPS origin and deliver the single-use manager link and certificate fingerprint through trusted channels. The HTTP setup page accepts no credentials.
+- The scoped model key authorizes backend model requests. Keep it out of Git, browser forms, logs and screenshots. The default Docker bridge connection uses HTTP. Use HTTPS if the gateway is outside the trusted device.
+- The container runs as UID 10001 with a read-only root filesystem. Protect the private volume and restrict access to the Docker engine.
 
 ## Reporting
 
-Please keep security and privacy reports out of public issues. Use **Security → Advisories → Report a vulnerability** on this repository when available. If you cannot see the button, contact the person who provided your preview through the same private channel.
+Keep security and privacy reports out of public issues. Use **Security → Advisories → Report a vulnerability** on this repository when available. If the button is unavailable, contact your Tiiny Go operator privately.
 
-Include the version, which access mode you used, the expected behavior and what happened with synthetic data. Do not include an actual QR code, invitation URL, device address, token, password, recording, private file or chat transcript.
+Include the Tiiny Go version, the step you tried, the expected behavior and what happened with synthetic data. Omit real links, QR codes, device addresses, credentials, recordings, private files and chat transcripts.

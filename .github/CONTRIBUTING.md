@@ -1,7 +1,7 @@
-# Contributing to the guide
+# Contributing to Tiiny Go documentation
 
-For a documentation correction, point to the page, name the affected Live version and describe the step that needs changing. For a product issue or suggestion, use the matching issue form.
+For a documentation correction, link to the page, name the affected Tiiny Go version and explain which step needs changing. For a product issue or suggestion, use the matching issue form.
 
-Keep examples fictional. Include only the text needed to reproduce the problem. Exclude screenshots with personal details, live links, QR codes, recordings and logs. See [Security](../SECURITY.md) for private reports.
+Use fictional examples. Include only what someone needs to reproduce the problem. Leave out private links, QR codes, recordings, logs and screenshots with personal details. See [Security](../SECURITY.md#reporting) for private reports.
 
-For documentation pull requests, check any links you change. Use the exact button labels from Live and keep screenshots free of credentials and personal data. This repository accepts documentation changes only.
+For documentation pull requests, check the affected links and use the exact labels from the Web Agent. Label sample conversations and simulated model status clearly. This repository accepts documentation changes only.
