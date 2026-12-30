@@ -73,6 +73,8 @@ def run(lab):
     lab.launch(lab.root, ok=False)
     lab.stop()
     check("no credential fallback or workspace access with a missing grant", True)
+    lab.env.update(TIINY_ALLOW_MANAGEMENT="1", TIINY_ALLOW_GUESTS="1",
+                   TIINY_TAILSCALE="auto", TIINY_REMOTE_ORIGIN="https://ignored.example.ts.net")
     lab.env["TIINY_API_KEY"] = grant
     lab.start()
     lab.setup_page(b"Waiting for owner approval")
@@ -95,6 +97,7 @@ def run(lab):
     state = admin("state")
     assert not state["modelCare"]["management"] and "instant" not in state
     admin("instant/start", {}, want=404)
+    admin("pair/start", {"route": "tailscale"}, want=503)
     admin("models/prepare", {}, want=403)
     device = state["device"]
     check("injected URL, bearer, discovered chat and speech models",
@@ -106,6 +109,9 @@ def run(lab):
     _, headers, _ = lab.req("/api/pair", {"code":pair["url"].split("#pair=")[1]})
     phone = headers.split(";")[0]
     admin("logout", {})
+    audio = b"\x05\x01" * 16000
+    reply = lab.req("/api/transcribe", audio, phone)[0]
+    check("dictation reaches the discovered speech model", reply["text"] == "Fixture voice")
     msg = dict(id=uid(), chatId=uid(), text="Synthetic mobile message", parent="", lang="en", model=fixture.CHAT)
     lab.req("/api/chats/send", msg, phone, 202)
     stream = lab.req("/api/chats/stream", dict(chatId=msg["chatId"], id=msg["id"]), phone)[0]

@@ -199,6 +199,79 @@ class AccessTests(unittest.TestCase):
         self.assertFalse(device["ready"] or device["asrReady"])
         self.assertEqual(device["models"], [])
 
+    def test_discovery_refresh_and_pinned_selection(self):
+        auto = self.config(TIINY_CHAT_MODEL="", TIINY_ASR_MODEL="")
+        pinned = self.config(TIINY_CHAT_MODEL="Demo/B", TIINY_ASR_MODEL="Demo/Voice2")
+        rows = [{"id": "Demo/Idle", "status": "idle"}, {"id": "Demo/Bad", "ready": "false"},
+                {"id": "Demo/ASR", "status": "loading"}, {"id": "Demo/A"},
+                {"id": "Demo/Voice1", "task": "automatic-speech-recognition"},
+                {"id": "Demo/Voice2", "supports_asr": True}, {"id": "Demo/B"}]
+        self.stub.replies[MODELS] = (200, {"data": rows})
+        state = auto.status()
+        self.assertEqual(state["models"], ["Demo/A", "Demo/B"])
+        self.assertEqual((state["model"], state["asrModel"]), ("Demo/A", "Demo/Voice1"))
+        fixed = pinned.status()
+        self.assertEqual((fixed["model"], fixed["asrModel"]), ("Demo/B", "Demo/Voice2"))
+        self.assertEqual(fixed["models"][0], "Demo/B")
+        self.stub.replies[MODELS] = (200, {"data": [{"id": "Demo/New"}, {"id": "Demo/Whisper"}]})
+        current = auto.status(fresh=True)
+        self.assertEqual((current["model"], current["asrModel"]), ("Demo/New", "Demo/Whisper"))
+        fixed = pinned.status(fresh=True)
+        self.assertFalse(fixed["ready"] or fixed["asrReady"])
+        self.assertEqual((fixed["model"], fixed["asrModel"]), ("Demo/B", "Demo/Voice2"))
+
+    def test_discovery_rechecks_speech_at_upload(self):
+        model = self.config(TIINY_CHAT_MODEL="", TIINY_ASR_MODEL="")
+        self.assertTrue(model.status()["asrReady"])
+        rows = [{"id": "Demo/Chat"}, {"id": "Demo/ASR"}, {"id": "Demo/ASR", "ready": False},
+                {"id": "Demo/Whisper", "supports_asr": False}]
+        self.stub.replies[MODELS] = (200, {"data": rows})
+        with self.assertRaises(Fault) as caught:
+            transcribe(model, PCM, lambda: None)
+        self.assertEqual(caught.exception.code, "asr_unavailable")
+        self.assertFalse(any(call[2] == "POST" for call in self.stub.calls))
+        rows.append({"id": "Demo/Voice+2", "supports_asr": True})
+        endpoint = "/prefix/v1/asr/recognize?model=Demo/Voice%2B2"
+        self.stub.replies[endpoint] = (200, {
+            "is_final": True, "metadata": {"model_info": {"name": "Voice+2"}},
+            "channel": {"alternatives": [{"transcript": "Synthetic draft"}]},
+        })
+        self.assertEqual(transcribe(model, PCM, lambda: None), "Synthetic draft")
+        self.assertEqual(self.stub.calls[-1][2:4], ("POST", endpoint))
+
+    def test_discovery_skips_pending_and_unknown_statuses(self):
+        model = self.config(TIINY_CHAT_MODEL="default", TIINY_ASR_MODEL="")
+        rows = [{"id": "Demo/" + status, "status": status} for status in
+                ("paused", "missing", "not_downloaded", "available", "loading", "unexpected")]
+        rows.append({"id": "Demo/Ready", "status": "running"})
+        self.stub.replies[MODELS] = (200, {"data": rows})
+        state = model.status()
+        self.assertEqual(state["models"], ["Demo/Ready"])
+        self.assertEqual(state["model"], "Demo/Ready")
+
+    def test_inference_ids_can_be_pinned_without_changing_management_paths(self):
+        model = self.config(TIINY_CHAT_MODEL="Demo/Chat:small", TIINY_ASR_MODEL="Demo/Voice+2")
+        self.stub.replies[MODELS] = (200, {"data": [
+            {"id": "Demo/Chat:small"}, {"id": "Demo/Voice+2", "supports_asr": True}]})
+        state = model.status()
+        self.assertTrue(state["ready"] and state["asrReady"])
+        self.assertEqual(state["asrModel"], "Demo/Voice+2")
+        with self.assertRaises(ValueError):
+            self.config(TIINY_ALLOW_MANAGEMENT="1", TIINY_ASR_MODEL="Demo/Voice+2")
+        for invalid in ("../escape", "Demo/", "bad\nheader"):
+            with self.assertRaises(ValueError):
+                self.config(TIINY_ASR_MODEL=invalid)
+
+    def test_discovery_avoids_conflicting_and_non_chat_ids(self):
+        model = self.config(TIINY_CHAT_MODEL="", TIINY_ASR_MODEL="")
+        rows = [{"id": "Demo/A"}, {"id": "Demo/A", "loaded": False},
+                {"id": "Demo/Embeddings"}, {"id": "Demo/Video"}, {"id": "Demo/TTS"},
+                {"id": "Demo/ASR", "supports_asr": False}, {"id": "Demo/Chat", "supports_chat": False}]
+        self.stub.replies[MODELS] = (200, {"data": rows})
+        state = model.status()
+        self.assertFalse(state["ready"] or state["asrReady"])
+        self.assertEqual(state["models"], [])
+
     def test_non_chat_and_inactive_models_are_excluded(self):
         rows = ROWS + [
             {"id": "ai/Speech", "type": "asr"}, {"id": "ai/embed"}, {"id": "BGE-reranker-v2"},

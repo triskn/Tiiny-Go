@@ -18,3 +18,5 @@
 !THIRD_PARTY_NOTICES.md
 **/.*
 **/__pycache__
+code/instant.py
+code/quick_tunnel.py

@@ -21,8 +21,15 @@ MAX_CHARS = 6000
 _KEY_ERROR = "Set TIINY_API_KEY or mount a readable TIINY_API_KEY_FILE."
 _SEGMENT = re.compile(r"[a-zA-Z0-9_~.-]+")
 _NON_CHAT = re.compile(r"(?:^|[-/_. ])(?:asr|stt|tts|whisper|embedding[s]?|embed|rerank(?:er)?|diffusion|ocr|image|video|music|3d)(?:$|[-/_. ])", re.I)
-_NOT_READY = {"disabled", "downloaded", "downloading", "installing", "loading",
-              "starting", "stopping", "stopped", "failed", "unavailable", "unloaded"}
+_SPEECH = re.compile(r"(?:^|[-/_. ])(?:asr|stt|whisper|speech[-_ ]to[-_ ]text|speech[-_ ]recognition)(?:$|[-/_. ])", re.I)
+_FIELDS = ("id", "type", "model_type", "task")
+_READY = {"", "running", "ready", "loaded", "active", "online"}
+
+
+def _model_id(value):
+    # Inference IDs are JSON fields or URL-encoded query values, never URL paths.
+    return (isinstance(value, str) and 0 < len(value) <= 256 and value.isprintable()
+            and value.strip() == value and all(part not in ("", ".", "..") for part in value.split("/")))
 
 
 def stamp():
@@ -101,10 +108,8 @@ class ModelResponseError(RuntimeError):
 
 def _listed(row):
     key = row.get("id") if isinstance(row, dict) else None
-    return (isinstance(key, str) and 0 < len(key) <= 256 and key.isprintable()
-            and key.strip() == key and row.get("ready") is not False
-            and row.get("loaded") is not False
-            and str(row.get("status", "")).lower() not in _NOT_READY)
+    return (_model_id(key) and row.get("ready", True) is True and row.get("loaded", True) is True
+            and str(row.get("status", "")).casefold() in _READY)
 
 
 def _speech_status(row, *, runtime=False):
@@ -121,7 +126,7 @@ def _speech_status(row, *, runtime=False):
         return "downloading"
     if status in ("downloaded", "stopped", "unloaded", "idle") or (not status and row.get("loaded") is False):
         return "idle"
-    if not runtime and status in ("", "running", "ready", "loaded") and _listed(row):
+    if not runtime and _listed(row):
         return "ready"
     return "unknown"
 
@@ -134,7 +139,8 @@ def chat_capable(row):
         return row["supports_chat"] is True
     if row.get("supports_asr") is True:
         return False
-    return not any(_NON_CHAT.search(str(row.get(k, ""))) for k in ("id", "type", "model_type", "task"))
+    return not any(pattern.search(str(row.get(field, ""))) for field in _FIELDS
+                   for pattern in (_NON_CHAT, _SPEECH))
 
 
 class LocalModel:
@@ -146,12 +152,14 @@ class LocalModel:
         self.management = flag == "1"
         self.chat_id = os.getenv("TIINY_CHAT_MODEL") or MODEL
         self.asr_id = os.getenv("TIINY_ASR_MODEL") or ASR
-        self.discover_chat = not self.management and self.chat_id == "default"
+        self.discover_chat = not self.management and os.getenv("TIINY_CHAT_MODEL", "") in ("", "default")
         self.discover_asr = not self.management and not os.getenv("TIINY_ASR_MODEL")
         for model in (self.chat_id, self.asr_id):
-            if not 1 <= len(model) <= 200 or not all(_valid_segment(part) for part in model.split("/")):
+            if not _model_id(model):
                 raise ValueError("Check the configured model identifiers.")
-        if self.asr_id == self.chat_id:
+            if self.management and (len(model) > 200 or not all(_valid_segment(part) for part in model.split("/"))):
+                raise ValueError("Check the configured management model identifiers.")
+        if not (self.discover_chat or self.discover_asr) and self.asr_id == self.chat_id:
             raise ValueError("Use different chat and speech model identifiers.")
         self._file = os.getenv("TIINY_API_KEY_FILE")
         self._key = os.getenv("TIINY_API_KEY")
@@ -265,22 +273,24 @@ class LocalModel:
     def speech_model(self, rows):
         if not self.discover_asr or not isinstance(rows, list):
             return self.asr_id
+        # Prefer a ready recognizer, retaining a pending one for the status UI.
+        # Two contradictory rows for one ID must never authorize an audio upload.
+        states = {}
         candidates = []
         for row in rows:
             if not isinstance(row, dict):
                 continue
             key = row.get("id")
-            if not isinstance(key, str) or not 0 < len(key) <= 256 or not key.isprintable():
+            if not _model_id(key):
                 continue
-            if row.get("supports_asr") is False:
-                continue
-            if row.get("supports_asr") is True or any(
-                    re.search(r"(?:^|[-/_. ])(?:asr|stt|whisper)(?:$|[-/_. ])", str(row.get(k, "")), re.I)
-                    for k in ("id", "type", "model_type", "task")):
-                if _speech_status(row) == "ready":
-                    return key
+            states.setdefault(key, set()).add(_speech_status(row))
+            if (row.get("supports_asr") is True or
+                    ("supports_asr" not in row and any(_SPEECH.search(str(row.get(k, ""))) for k in _FIELDS))):
                 candidates.append(key)
-        return candidates[0] if candidates else self.asr_id
+        for key in candidates:
+            if states[key] == {"ready"}:
+                return key
+        return candidates[0] if candidates else None
 
     def asr_ready(self, rows):
         return self._asr_state(rows) == "ready"
@@ -290,7 +300,7 @@ class LocalModel:
         if not isinstance(rows, list):
             return "unknown"
         selected = self.speech_model(rows)
-        states = {_speech_status(row) for row in rows if isinstance(row, dict) and row.get("id") == selected}
+        states = {_speech_status(row) for row in rows if selected is not None and isinstance(row, dict) and row.get("id") == selected}
         if not states:
             if any(not isinstance(r, dict) or not isinstance(r.get("id"), str) or not r["id"].strip()
                    for r in rows):
@@ -313,13 +323,25 @@ class LocalModel:
     def chat_models(self, rows=None):
         if rows is None:
             rows = self.get("/v1/models")["data"]
-        return list(dict.fromkeys(row["id"] for row in rows if chat_capable(row) and row["id"] != self.asr_id))
+        if not isinstance(rows, list):
+            return []
+        unavailable = {row["id"] for row in rows if isinstance(row, dict)
+                       and isinstance(row.get("id"), str) and not chat_capable(row)}
+        available = list(dict.fromkeys(row["id"] for row in rows if chat_capable(row)
+                                       and row["id"] not in unavailable
+                                       and (self.discover_asr or row["id"] != self.asr_id)))
+        # The first unselected chat in the browser uses the configured default.
+        if not self.discover_chat and self.chat_id in available:
+            available.remove(self.chat_id)
+            available.insert(0, self.chat_id)
+        return available
 
     def status(self, fresh=False):
         with self.guard:
             info = dict(
-                name="Tiiny Pocket", suffix="", model=self.chat_id, ready=False, online=False,
-                asrModel=self.asr_id, asrReady=False, asrState="unknown", models=[], loaded=[], reason="", accessDenied=False
+                name="Tiiny Pocket", suffix="", model="a chat model" if self.discover_chat else self.chat_id, ready=False, online=False,
+                asrModel="a speech recognition model" if self.discover_asr else self.asr_id,
+                asrReady=False, asrState="unknown", models=[], loaded=[], reason="", accessDenied=False
             )
             try:
                 _, generation = self._secret()
@@ -334,9 +356,7 @@ class LocalModel:
                 info["models"] = self.chat_models(rows)
                 if self.discover_chat:
                     info["model"] = info["models"][0] if info["models"] else "a chat model"
-                info["asrModel"] = self.speech_model(rows)
-                if self.discover_asr and info["asrModel"] == self.asr_id and self.asr_id not in info["loaded"]:
-                    info["asrModel"] = "a speech recognition model"
+                info["asrModel"] = self.speech_model(rows) or "a speech recognition model"
                 info["asrState"] = self._asr_state(rows)
                 info["asrReady"] = info["asrState"] == "ready"
                 if info["model"] not in info["models"]:

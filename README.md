@@ -1,10 +1,16 @@
 # Tiiny Go · Pocket Web Agent
 
-**Agent Store integration preview · 0.1.6-store.1** for Linux ARM64. This branch runs the Tiiny Go workspace inside a container. The [Mac Live 0.1.7 guide](https://github.com/triskn/Tiiny-Go/tree/main) covers a separate Mac-hosted preview.
+**Agent Store integration preview · 0.1.8** for Linux ARM64. This branch runs the Tiiny Go workspace inside a container. The [Mac Live 0.1.7 guide](https://github.com/triskn/Tiiny-Go/blob/main/docs/guide.md) covers a separate Mac-hosted preview.
 
 Pair a trusted phone to chat, review a voice draft, import text or schedule a task. The workspace and scheduler live on the container host. Leave that host running with the same private volume and a valid model grant. The Store configuration keeps model management, automatic Tailscale discovery and public guest tunnels off.
 
 **Deployment status.** This is a source branch for integration testing. Store approval, TiinyOS installation, automatic owner approval, actual Pocket inference and physical phone routing still need verification. An operator must be able to run the private link command below. An installation that only injects model settings stops at the setup page until an owner is approved.
+
+## Model selection
+
+Open **Models** to check the detected chat and speech models. Tasks refresh the inventory before running. Dictation checks again before sending audio. If a model is still loading or its state is inconsistent, voice input stays unavailable until a ready recognizer is found. Chat can continue without voice.
+
+Set either model ID during installation to keep that default. When a pinned model is unavailable, the corresponding task or dictation stays unavailable. You can still select another available model for a chat.
 
 ## Build and test
 

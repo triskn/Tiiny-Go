@@ -156,7 +156,7 @@ async function run(browser) {
   await a.show('#owner-message');assert.equal(a.posts.length,1);
   await a.loc('#owner-code').fill(origin+'/manage#owner='+grant);
   await a.loc('#owner-code').press('Enter');await a.show('#workspace');
-  assert.equal(await a.loc('#version').textContent(),'v0.1.6-store.1');
+  assert.equal(await a.loc('#version').textContent(),'v0.1.8');
   assert(a.calls.includes(ownerPath+'overview'));
   assert(!(await a.page.evaluate(()=>JSON.stringify(localStorage))).includes(grant));
   await a.click('#model-open');await a.show('#model-care');await a.hide('#models-enabled');
@@ -425,7 +425,7 @@ async function voiceInterruptions(browser){
   await host.page.evaluate(()=>navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('','NotAllowedError');});
   await host.click('#voice-start');
   const live=process.env.TIINY_TEST_LIVE==='1';
-  assert.equal(await host.loc('#version').textContent(),live?'v0.1.7':'v0.1.6-store.1');
+  assert.equal(await host.loc('#version').textContent(),live?'v0.1.7':'v0.1.8');
   await hint(host,live?/System Settings.*Microphone.*Tiiny Go Live/:/browser settings/);
   await host.done();
   console.log('PASS host-specific microphone permission guidance');

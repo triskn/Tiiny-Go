@@ -33,7 +33,7 @@ from voice import MAX_PCM, MIN_PCM, transcribe
 import documents
 import websearch
 
-VERSION = "0.1.6-store.1"
+VERSION = "0.1.8"
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),

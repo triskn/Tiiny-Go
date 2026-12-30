@@ -200,7 +200,7 @@ def run(lab):
     lab.start()
     check('service healthy, HTTP only redirects to configured HTTPS manager',
           lab.plain('/')==(303,lab.root+'/manage') and lab.plain('/api/state')[0]==404)
-    check('real phone and manager documents', all(b'v0.1.6-store.1' in req(path)[0] for path in ('/','/manage')))
+    check('real phone and manager documents', all(b'v0.1.8' in req(path)[0] for path in ('/','/manage')))
     req('/api/state',want=401)
     req('/api/state',want=403,Host='mismatch.invalid')
     req('/api/authorize',{'code':api.key},want=401)

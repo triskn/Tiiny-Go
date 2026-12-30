@@ -67,7 +67,8 @@ def serve(data):
     if stop.is_set():
         return
     os.environ.update(TIINY_PUBLIC_ORIGIN=address, TIINY_ALLOW_MANAGEMENT="0",
-                      TIINY_TAILSCALE="off", TIINY_REMOTE_ORIGIN="")
+                      TIINY_TAILSCALE="off", TIINY_REMOTE_ORIGIN="",
+                      TIINY_TAILSCALE_IP="", TIINY_ALLOW_GUESTS="0")
     app = App(Settings(), data)
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: app.stop.set())
